@@ -1,10 +1,16 @@
-import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { checkRateLimit, hashOtp } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { otpRequestSchema } from "@/lib/validation";
 
 export async function POST(req: Request) {
+  if (process.env.NEXT_PUBLIC_PREVIEW_MODE === "true") {
+    return NextResponse.json(
+      { error: { code: "PREVIEW_MODE", message: "Sign-in is disabled in this public preview." } },
+      { status: 503 }
+    );
+  }
+
   try {
     const body = await req.json();
     const parsed = otpRequestSchema.safeParse(body);
@@ -23,10 +29,14 @@ export async function POST(req: Request) {
       );
     }
 
-    // In production, generate random 6-digit OTP and send via SMS/WhatsApp/SMTP adapter.
-    // For local development/testing, use a deterministic test OTP when SMS/email aren't configured.
-    const isProd = process.env.NODE_ENV === "production" && Boolean(process.env.SMTP_URL || process.env.WHATSAPP_API_TOKEN);
-    const code = isProd ? String(crypto.randomInt(100000, 999999)) : "123456";
+    if (process.env.NODE_ENV === "production") {
+      return NextResponse.json(
+        { error: { code: "OTP_UNAVAILABLE", message: "Sign-in is not configured yet." } },
+        { status: 503 }
+      );
+    }
+
+    const code = "123456";
     const expiresAt = new Date(Date.now() + 10 * 60 * 1000).toISOString();
 
     const db = getDb();
@@ -36,10 +46,8 @@ export async function POST(req: Request) {
 
     return NextResponse.json({
       ok: true,
-      message: isProd
-        ? "A 6-digit verification code has been sent."
-        : "Demo mode: use OTP 123456 to sign in.",
-      demoOtp: isProd ? undefined : "123456",
+      message: "Demo mode: use OTP 123456 to sign in.",
+      demoOtp: "123456",
       expiresAt,
     });
   } catch {

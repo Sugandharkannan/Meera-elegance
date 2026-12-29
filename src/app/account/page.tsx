@@ -78,6 +78,19 @@ export default function AccountPage() {
   };
 
   if (!user) {
+    if (process.env.NEXT_PUBLIC_PREVIEW_MODE === "true") {
+      return (
+        <div className="max-w-md mx-auto px-4 sm:px-6 py-16 text-center">
+          <p className="text-xs uppercase tracking-[0.25em] text-gold font-medium mb-1">Patron Access</p>
+          <h1 className="font-serif text-4xl sm:text-5xl text-maroon mb-2">Preview Mode</h1>
+          <p className="text-sm text-charcoal-muted mb-6">
+            Account sign-in is disabled while this store is in public preview.
+          </p>
+          <Link href="/collections/all" className="text-maroon underline">Continue browsing</Link>
+        </div>
+      );
+    }
+
     return (
       <div className="max-w-md mx-auto px-4 sm:px-6 py-16">
         <p className="text-xs uppercase tracking-[0.25em] text-gold font-medium mb-1">Patron Access</p>
@@ -144,10 +157,12 @@ export default function AccountPage() {
             </form>
           )}
 
-          <div className="pt-4 border-t temple-border text-xs text-charcoal-muted space-y-1">
-            <p><strong>Demo owner account:</strong> <code>owner@meeralooms.example</code> (OTP: <code>123456</code>)</p>
-            <p><strong>Demo patron account:</strong> <code>patron@example.com</code> (OTP: <code>123456</code>)</p>
-          </div>
+          {process.env.NODE_ENV !== "production" && (
+            <div className="pt-4 border-t temple-border text-xs text-charcoal-muted space-y-1">
+              <p><strong>Demo owner account:</strong> <code>owner@meeralooms.example</code> (OTP: <code>123456</code>)</p>
+              <p><strong>Demo patron account:</strong> <code>patron@example.com</code> (OTP: <code>123456</code>)</p>
+            </div>
+          )}
         </div>
       </div>
     );

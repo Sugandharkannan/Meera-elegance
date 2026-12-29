@@ -195,6 +195,23 @@ export default function CheckoutPage() {
     );
   }
 
+  if (process.env.NEXT_PUBLIC_PREVIEW_MODE === "true") {
+    return (
+      <div className="max-w-2xl mx-auto px-4 py-24 text-center">
+        <h1 className="font-serif text-4xl text-maroon">Public Preview</h1>
+        <p className="text-sm text-charcoal-muted mt-3">
+          Checkout and payments are disabled while the store is in preview.
+        </p>
+        <Link
+          href="/collections/all"
+          className="mt-6 min-h-[44px] inline-flex items-center px-6 rounded-md bg-maroon text-ivory text-sm font-medium"
+        >
+          Continue shopping
+        </Link>
+      </div>
+    );
+  }
+
   const mm = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
   const ss = String(secondsLeft % 60).padStart(2, "0");
 

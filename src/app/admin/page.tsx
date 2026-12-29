@@ -150,27 +150,37 @@ export default function AdminPage() {
         <ShieldCheck className="w-12 h-12 text-maroon mx-auto" />
         <h1 className="font-serif text-4xl sm:text-5xl text-maroon">Staff Admin Panel</h1>
         <p className="text-sm sm:text-base text-charcoal-muted">
-          Sign in with an owner or staff role to manage sarees, inventory, orders, entrance scenes and offers.
+          {process.env.NEXT_PUBLIC_PREVIEW_MODE === "true"
+            ? "Admin access is disabled in this public preview."
+            : "Sign in with an owner or staff role to manage sarees, inventory, orders, entrance scenes and offers."}
         </p>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <button
-            type="button"
-            disabled={loginLoading}
-            onClick={demoOwnerSignIn}
-            className="min-h-[46px] px-6 rounded-md bg-maroon text-ivory font-medium hover:bg-maroon-deep transition-colors"
-          >
-            {loginLoading ? "Signing in…" : "One-Click Demo Owner Sign In"}
-          </button>
-          <Link
-            href="/account"
-            className="min-h-[46px] inline-flex items-center justify-center px-6 rounded-md border border-gold/60 text-maroon font-medium"
-          >
-            Sign in with OTP
-          </Link>
-        </div>
-        <p className="text-xs text-charcoal-muted">
-          Demo email: <code>owner@meeralooms.example</code> · OTP: <code>123456</code>. Enforce mandatory TOTP 2FA in production.
-        </p>
+        {process.env.NEXT_PUBLIC_PREVIEW_MODE !== "true" && (
+          <>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              {process.env.NODE_ENV !== "production" && (
+                <button
+                  type="button"
+                  disabled={loginLoading}
+                  onClick={demoOwnerSignIn}
+                  className="min-h-[46px] px-6 rounded-md bg-maroon text-ivory font-medium hover:bg-maroon-deep transition-colors"
+                >
+                  {loginLoading ? "Signing in…" : "One-Click Demo Owner Sign In"}
+                </button>
+              )}
+              <Link
+                href="/account"
+                className="min-h-[46px] inline-flex items-center justify-center px-6 rounded-md border border-gold/60 text-maroon font-medium"
+              >
+                Sign in with OTP
+              </Link>
+            </div>
+            {process.env.NODE_ENV !== "production" && (
+              <p className="text-xs text-charcoal-muted">
+                Demo email: <code>owner@meeralooms.example</code> · OTP: <code>123456</code>.
+              </p>
+            )}
+          </>
+        )}
       </div>
     );
   }

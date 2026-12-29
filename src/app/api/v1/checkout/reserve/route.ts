@@ -24,6 +24,13 @@ import { checkoutReserveSchema } from "@/lib/validation";
  * 4. Creates order as `pending_payment` with 15-minute reservation TTL + Razorpay order id.
  */
 export async function POST(req: Request) {
+  if (process.env.NEXT_PUBLIC_PREVIEW_MODE === "true") {
+    return NextResponse.json(
+      { error: { code: "PREVIEW_MODE", message: "Checkout is disabled in this public preview." } },
+      { status: 503 }
+    );
+  }
+
   try {
     const body = await req.json();
     const parsed = checkoutReserveSchema.safeParse(body);

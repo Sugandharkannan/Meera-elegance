@@ -6,8 +6,16 @@ import type { Role, UserSession } from "./types";
 export const SESSION_COOKIE = "meera_session";
 export const CART_COOKIE = "meera_cart";
 
-const SESSION_SECRET =
-  process.env.SESSION_SECRET || "dev-local-session-secret-change-me-in-production-32bytes";
+function getSessionSecret(): string {
+  const configuredSecret = process.env.SESSION_SECRET;
+  if (
+    process.env.NODE_ENV === "production" &&
+    (!configuredSecret || configuredSecret.length < 32)
+  ) {
+    throw new Error("SESSION_SECRET must be set to at least 32 characters in production.");
+  }
+  return configuredSecret || "dev-local-session-secret-change-me-in-production-32bytes";
+}
 
 // Simple in-memory rate limiter for local single-node dev (Redis in prod)
 const rateBuckets = new Map<string, { count: number; resetAt: number }>();
@@ -25,7 +33,7 @@ export function checkRateLimit(key: string, maxRequests: number, windowMs: numbe
 }
 
 function sign(payload: string): string {
-  return crypto.createHmac("sha256", SESSION_SECRET).update(payload).digest("base64url");
+  return crypto.createHmac("sha256", getSessionSecret()).update(payload).digest("base64url");
 }
 
 export function createSessionToken(user: UserSession): string {
@@ -104,7 +112,7 @@ export async function getOrCreateCartId(): Promise<string> {
 }
 
 export function hashOtp(code: string): string {
-  return crypto.createHmac("sha256", SESSION_SECRET).update(`otp:${code}`).digest("hex");
+  return crypto.createHmac("sha256", getSessionSecret()).update(`otp:${code}`).digest("hex");
 }
 
 export function createRazorpayOrderSignature(orderId: string, paymentId: string): string {
