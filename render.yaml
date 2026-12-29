@@ -11,6 +11,8 @@ services:
         value: 24.0.0
       - key: SQLITE_DB_PATH
         value: ./data/meera.db
+      - key: NEXT_PUBLIC_SITE_URL
+        value: https://meera-elegance-preview.onrender.com
       - key: SESSION_SECRET
         generateValue: true
       - key: NEXT_PUBLIC_PREVIEW_MODE
