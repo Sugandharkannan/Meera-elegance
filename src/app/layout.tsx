@@ -22,19 +22,23 @@ const inter = Inter({
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = getStoreSettings();
+  const brandName = settings.brandName.toLowerCase().includes("elegance")
+    ? settings.brandName
+    : `${settings.brandName} Elegance`;
+  const description =
+    `Shop curated sarees and dresses from ${brandName} for weddings, celebrations and everyday wear.`;
   return {
     title: {
-      default: `${settings.brandName} — ${settings.tagline}`,
-      template: `%s | ${settings.brandName}`,
+      default: `${brandName} | Sarees & Dresses Online in India`,
+      template: `%s | ${brandName}`,
     },
-    description:
-      "Heirloom silk, tissue, satin katan, organza, mashru and bridal sarees curated directly from our flagship house for India and worldwide delivery.",
+    description,
     metadataBase: new URL(settings.domain || "http://localhost:3000"),
     openGraph: {
       type: "website",
-      siteName: settings.brandName,
-      title: `${settings.brandName} — ${settings.tagline}`,
-      description: "Temple-inspired heritage saree house shipping across India and worldwide.",
+      siteName: brandName,
+      title: `${brandName} | Sarees & Dresses Online`,
+      description,
       images: ["/media/saree-maroon.jpg"],
     },
   };
