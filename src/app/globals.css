@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ivory: #faf6ef;
+  --color-ivory-soft: #f3ece0;
+  --color-charcoal: #1f1b18;
+  --color-charcoal-muted: #5b524b;
+  --color-maroon: #6e1423;
+  --color-maroon-deep: #430a15;
+  --color-gold: #b8913a;
+  --color-gold-soft: #d9bf7a;
+  --color-leaf: #2f5d46;
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --ivory: #faf6ef;
+  --ivory-soft: #f3ece0;
+  --charcoal: #1f1b18;
+  --charcoal-muted: #5b524b;
+  --maroon: #6e1423;
+  --maroon-deep: #430a15;
+  --temple-gold: #b8913a;
+  --leaf-green: #2f5d46;
+}
+
+html {
+  background-color: var(--ivory);
+  color: var(--charcoal);
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--ivory);
+  color: var(--charcoal);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-serif {
+  font-family: var(--font-cormorant), Georgia, "Times New Roman", serif;
+}
+
+.tap-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.temple-border {
+  border-color: rgba(184, 145, 58, 0.42);
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(184, 145, 58, 0.72),
+    transparent
+  );
+}
+
+/* Entrance Section 5A calm animations */
+@keyframes darshanFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentleGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 60px rgba(184, 145, 58, 0.16), inset 0 0 80px rgba(184, 145, 58, 0.08);
+  }
+  50% {
+    box-shadow: 0 0 90px rgba(217, 191, 122, 0.28), inset 0 0 110px rgba(184, 145, 58, 0.16);
+  }
+}
+
+@keyframes subtleCue {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+.animate-darshan {
+  animation: darshanFadeIn 1.2s ease-out both;
+}
+
+.animate-temple-glow {
+  animation: gentleGlow 6s ease-in-out infinite;
+}
+
+.animate-cue {
+  animation: subtleCue 2.6s ease-in-out infinite;
+}
+
+/* Focus rings for WCAG 2.2 AA accessibility */
+:focus-visible {
+  outline: 2px solid var(--temple-gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-darshan,
+  .animate-temple-glow,
+  .animate-cue {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}

@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Local runtime database & logs
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Environment secrets
+.env
+.env.local
+.env.*.local
+
+# Duplicate raw source media (web-ready copies live in public/media/)
+assets/source/
+/sample_1.mp4
+/sample_2.mp4
+/1120833426035284579.jpeg
+/992340099165537199.jpeg
+/download (3).jpeg
+/ewe.jpeg
+/lord.jpeg
+/lord_perumal.jpg
+
+# TypeScript & OS
+tsconfig.tsbuildinfo
+.DS_Store
+Thumbs.db
